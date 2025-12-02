@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking Status</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 25px;
+        }
+
+        .item {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .timeline {
+            padding-left: 15px;
+        }
+
+        .event {
+            margin-bottom: 10px;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .back-btn:hover {
+            background: #5a6fdd;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Tracking Status</h1>
+    <div id="trackingData"></div>
+
+    <a class="back-btn" href="index.html">Back to Home</a>
+</div>
+
+<script>
+    // Get tracking number from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const trackingNumber = urlParams.get("tracking");
+
+    // Tracking data object
+    const trackingInfo = {
+        "K1R6Q8F3B": {
+            "carrier": "ShipXpress",
+            "tracking_code": "K1R6Q8F3B",
+            "package_information": {
+                "status": "READY FOR PICKUP",
+                "service_type": "Ground Delivery",
+                "weight": "Approx. 3 lbs (Jewelry Box)",
+                "dimensions": "Approx. 10″ × 6″ × 4″"
+            },
+            "shipping_information": {
+                "origin": "Los Angeles, CA",
+                "destination": "London, UK",
+                "estimated_delivery": "7 Days",
+                "last_update": "2025-12-02 07:24:03"
+            },
+            "tracking_timeline": [
+                { "event": "Package Processed", "location": "Los Angeles, CA" },
+                { "event": "In Transit", "location": "En Route" },
+                { "event": "Out for Delivery", "location": "London, UK" },
+                { "event": "Delivered", "location": "London, UK" }
+            ],
+            "contact": {
+                "email": "ShipXpress2025@gmail.com",
+                "whatsapp": "+1 (541) 568 9803"
+            }
+        }
+    };
+
+    // Find matching tracking data
+    const data = trackingInfo[trackingNumber];
+
+    if (!data) {
+        document.getElementById("trackingData").innerHTML =
+            `<p style="color:red; text-align:center;">Invalid tracking number</p>`;
+    } else {
+        document.getElementById("trackingData").innerHTML = `
+            <div class="item"><strong>Carrier:</strong> ${data.carrier}</div>
+            <div class="item"><strong>Tracking Code:</strong> ${data.tracking_code}</div>
+
+            <h3>Package Information</h3>
+            <div class="item"><strong>Status:</strong> ${data.package_information.status}</div>
+            <div class="item"><strong>Service:</strong> ${data.package_information.service_type}</div>
+            <div class="item"><strong>Weight:</strong> ${data.package_information.weight}</div>
+            <div class="item"><strong>Dimensions:</strong> ${data.package_information.dimensions}</div>
+
+            <h3>Shipping Information</h3>
+            <div class="item"><strong>Origin:</strong> ${data.shipping_information.origin}</div>
+            <div class="item"><strong>Destination:</strong> ${data.shipping_information.destination}</div>
+            <div class="item"><strong>Estimated Delivery:</strong> ${data.shipping_information.estimated_delivery}</div>
+            <div class="item"><strong>Last Update:</strong> ${data.shipping_information.last_update}</div>
+
+            <h3>Tracking Timeline</h3>
+            <div class="timeline">
+                ${data.tracking_timeline
+                    .map(t => `<div class="event"><strong>${t.event}</strong> — ${t.location}</div>`)
+                    .join("")}
+            </div>
+
+            <h3>Contact</h3>
+            <div class="item"><strong>Email:</strong> ${data.contact.email}</div>
+            <div class="item"><strong>WhatsApp:</strong> ${data.contact.whatsapp}</div>
+        `;
+    }
+</script>
+
+</body>
+</html>
